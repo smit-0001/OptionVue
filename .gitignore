@@ -1,0 +1,16 @@
+# Python virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Frontend dependencies
+frontend/node_modules/
+frontend/build/
+
+# Other Local Files
+Next_Steps.txt
+Building.md
+PRD.md
+Cloud_Deploy.md

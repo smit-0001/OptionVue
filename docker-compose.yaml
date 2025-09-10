@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    # This environment variable tells the React app inside the container
+    # how to find the backend on the shared Docker network.
+    environment:
+      - REACT_APP_API_URL=http://backend:8000
+    depends_on:
+      - backend

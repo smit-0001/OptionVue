@@ -1,0 +1,83 @@
+Phase 4.3: Cloud Deployment
+
+The process involves putting your code on GitHub and then connecting your repository to Render to build and host your services.
+
+1. Push Your Project to GitHub
+
+First, ensure your complete project, including the new Dockerfiles and .gitignore, is in a GitHub repository.
+
+If you haven't already, create a new repository on GitHub (e.g., optionvue-app).
+
+In your terminal, from the root OptionVue directory, initialize a Git repository and push your code. (Replace <Your-GitHub-Repo-URL> with your new repository's URL).
+
+git init
+git add .
+git commit -m "Feat: Finalize OptionVue application for deployment"
+git branch -M main
+git remote add origin <Your-GitHub-Repo-URL>
+git push -u origin main
+
+2. Deploy the Backend on Render
+
+Sign up or log in to your account at render.com.
+
+On your Dashboard, click New + and select Web Service.
+
+Connect your GitHub account and select your optionvue-app repository.
+
+Fill out the service details:
+Name: optionvue-backend (or a unique name).
+Root Directory: Leave this blank (as the backend Dockerfile is in the root).
+Runtime: Render will automatically detect Docker.
+Plan: Select the Free tier.
+
+Click Create Web Service. Render will now build and deploy your backend. This will take a few minutes.
+
+Once deployed, Render will provide a public URL like https://optionvue-backend.onrender.com. Copy this URL.
+
+3. Deploy the Frontend on Render
+
+Now, create a second service for the React frontend.
+
+On the Render Dashboard, click New + > Web Service.
+
+Select the same GitHub repository.
+
+Fill out the service details:
+
+Name: optionvue-frontend.
+Root Directory: frontend (This is a critical step).
+Runtime: Docker.
+Plan: Free.
+
+Scroll down to the Environment section and click Add Environment Variable. This is the most important step to connect your services.
+
+Key: REACT_APP_API_URL
+Value: Paste the URL of your live backend service (e.g., https://optionvue-backend.onrender.com).
+
+Click Create Web Service.
+
+4. The Final CORS Update
+
+Your backend currently only allows requests from your local machine. You must grant permission for your new live frontend to access it.
+
+Update main.py: Go back to your local code. In main.py, add the URL of your live optionvue-frontend service to the origins list.
+
+Python
+# in main.py
+origins = [
+    "http://localhost:3000",
+    "https://optionvue-frontend.onrender.com", # Add this line
+]
+Commit and Push the Change: Save the file, then commit and push it to GitHub.
+
+git add main.py
+git commit -m "Final: Update CORS for production environment"
+git push
+Render will automatically see this new push and redeploy your backend service with the correct permissions.
+
+Project Complete!
+
+Once both services show a "Live" status, you can navigate to your frontend URL (e.g., https://optionvue-frontend.onrender.com). Your application is now fully deployed and publicly accessible.
+
+You have successfully built and deployed a sophisticated quantitative finance tool from scratch. This is a fantastic and comprehensive project for your portfolio.
